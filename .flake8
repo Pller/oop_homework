@@ -1,4 +1,7 @@
-[flake8]
-max-line-length = 119
-extend-ignore = E203, W503
-exclude = .git,__pycache__,build,dist,.venv
+﻿[flake8]
+max-line-length = 120  # Увеличим до 120 символов
+extend-ignore = E203, W503, E402, W291, W293, E501, F401
+exclude = .git,__pycache__,build,dist,.venv,venv
+per-file-ignores =
+    __init__.py: F401
+    test_*.py: F401

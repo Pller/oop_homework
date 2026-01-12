@@ -1,28 +1,8 @@
+﻿"""
+Тесты для моделей Product и Category
 """
-Тесты для классов Product и Category
-"""
 
-import pytest
-
-# Упрощенный вариант без сложного импорта
-class Product:
-    def __init__(self, name: str, description: str, price: float, quantity: int):
-        self.name = name
-        self.description = description
-        self.price = price
-        self.quantity = quantity
-
-
-class Category:
-    category_count = 0
-    product_count = 0
-
-    def __init__(self, name: str, description: str, products: list):
-        self.name = name
-        self.description = description
-        self.products = products
-        Category.category_count += 1
-        Category.product_count += len(products)
+from src.shop.models import Product, Category
 
 
 class TestProduct:
@@ -45,6 +25,12 @@ class TestProduct:
         assert isinstance(product.description, str)
         assert isinstance(product.price, float)
         assert isinstance(product.quantity, int)
+
+    def test_product_repr(self):
+        """Тест строкового представления Product"""
+        product = Product("Phone", "Smartphone", 500.0, 10)
+        assert "Product" in repr(product)
+        assert "Phone" in repr(product)
 
 
 class TestCategory:
@@ -128,6 +114,23 @@ class TestCategory:
         assert len(category.products) == 1
         assert category.products[0].name == "Test Product"
         assert category.products[0].price == 100.0
+
+    def test_category_len(self):
+        """Тест магического метода __len__"""
+        product1 = Product("P1", "D1", 100.0, 1)
+        product2 = Product("P2", "D2", 200.0, 2)
+        category = Category("Test", "Desc", [product1, product2])
+
+        assert len(category) == 2
+        assert len(category) == len(category.products)
+
+    def test_category_repr(self):
+        """Тест строкового представления Category"""
+        product = Product("Test", "Desc", 100.0, 5)
+        category = Category("Test Category", "Test Desc", [product])
+
+        assert "Category" in repr(category)
+        assert "Test Category" in repr(category)
 
 
 def test_combined_functionality():
